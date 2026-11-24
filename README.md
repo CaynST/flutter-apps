@@ -18,6 +18,10 @@ flutter pub get
 flutter run
 ```
 
+## Instalar en un iPhone
+
+Guía paso a paso desde una Mac con Xcode y Apple ID gratuito: **[INSTALL-IOS.md](INSTALL-IOS.md)**. Incluye los bundle IDs, los límites de la cuenta gratuita y los errores típicos de firma.
+
 ## IPA de iOS (GitHub Actions)
 
 El workflow `.github/workflows/ios-ipa.yml` compila las cinco apps en un runner macOS y publica un `.ipa` por app como artefacto descargable (Actions → run → *Artifacts*). Se lanza al modificar esos proyectos o a mano con `workflow_dispatch`.
