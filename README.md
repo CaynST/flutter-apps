@@ -31,7 +31,7 @@ El workflow `.github/workflows/ios-ipa.yml` compila las cinco apps en un runner 
 | `camara/isabella_camara` | `isabella_camara-ipa` | Funcional. |
 | `camara/saul_camara` | `saul_camara-ipa` | Funcional. |
 | `flutter/caynst_app` | `caynst_app-ipa` | Compila, pero **se cierra al abrir**: falta configurar Firebase para iOS (`flutterfire configure`). |
-| `flutter/isabella_app` | `isabella_app-ipa` | Igual que Caynst: falta Firebase para iOS. |
+| `flutter/isabella_app` | `isabella_app-ipa` | Abre con pantalla de aviso hasta correr `scripts/ios-firebase-setup.sh` (falta Firebase iOS). |
 | `flutter-mapas/maps_and_geolocation` | `maps_and_geolocation-ipa` | Funcional. |
 
 El `.ipa` sale **sin firmar**, así que iOS no lo instala directamente: hay que re-firmarlo con Sideloadly o AltStore usando un Apple ID gratuito (la app caduca a los 7 días). Para un `.ipa` instalable por cualquiera o para TestFlight hace falta Apple Developer Program y firma con certificado + provisioning profile.

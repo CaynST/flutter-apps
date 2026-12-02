@@ -89,14 +89,27 @@ Para evitar reinstalar cada semana: `Window → Devices and Simulators → Conne
 
 ## Las dos apps de Firebase
 
-`caynst_app` e `isabella_app` compilan e instalan, pero se cierran al arrancar porque su `lib/firebase_options.dart` no tiene configuración para iOS. Para arreglarlo, con acceso al proyecto de Firebase `caynst-flutter-app`:
+`caynst_app` e `isabella_app` compilan e instalan, pero su `lib/firebase_options.dart` no tiene configuración para iOS. Para arreglarlo hace falta la **cuenta de Google con acceso al proyecto `caynst-flutter-app`** (no se puede hacer desde el repo, Apple/Google exigen autenticarse):
+
+```bash
+npm install -g firebase-tools
+firebase login
+
+# desde la raíz del repo
+./scripts/ios-firebase-setup.sh flutter/isabella_app
+./scripts/ios-firebase-setup.sh flutter/caynst_app
+```
+
+O manualmente, dentro de cada app:
 
 ```bash
 dart pub global activate flutterfire_cli
 flutterfire configure --platforms=ios --project=caynst-flutter-app
 ```
 
-Eso añade el bloque iOS a `firebase_options.dart` y genera `GoogleService-Info.plist`. Después, Run otra vez.
+Eso crea la app iOS en Firebase, añade el bloque iOS a `firebase_options.dart` y genera `GoogleService-Info.plist`. Después, Run otra vez.
+
+`isabella_app` ya no se cierra al abrir cuando falta esa configuración: muestra una pantalla de aviso con el comando exacto. También se le añadió `NSPhotoLibraryUsageDescription` en el `Info.plist`, necesario para el selector de foto de perfil.
 
 ---
 
